@@ -1,0 +1,118 @@
+/* === Pure CSS: 10-Slide Dynamic Motion, Smooth Float & All-Screen Fit === */
+:root {
+  --am-float-y: 8px;
+  --am-float-speed: 3.6s;
+  --am-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Smooth floating motion on slide SVG / artwork / visual containers */
+[class*="slide"] svg,
+[id*="slide"] svg,
+[data-slide] svg,
+[class*="visual"] svg,
+[class*="artwork"] svg,
+[class*="slide-img"],
+[class*="slide-art"],
+[class*="slide-visual"] {
+  max-width: 100%;
+  height: auto;
+  will-change: transform;
+  animation: amFloatGentle var(--am-float-speed) ease-in-out infinite;
+}
+
+/* Pause floating when hovering over the slide or when container has paused class */
+[class*="slide"]:hover svg,
+[id*="slide"]:hover svg,
+[data-slide]:hover svg,
+[class*="paused"] svg,
+.is-paused svg {
+  animation-play-state: paused;
+}
+
+/* Dynamic slide entrance when a slide becomes active or visible */
+[class*="slide"].active,
+[class*="slide"].is-active,
+[class*="slide"][aria-hidden="false"],
+[class*="slide"][data-active="true"],
+[data-slide][aria-hidden="false"],
+[data-slide].active {
+  animation: amSlideDynamic 0.38s var(--am-ease) both;
+}
+
+/* Responsive screen fit across desktop, mobile, and narrow side panels */
+[class*="slide"],
+[data-slide],
+[class*="card"],
+[class*="showcase"],
+[class*="container"] {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --am-float-y: 6px;
+  }
+
+  [class*="slide"],
+  [data-slide],
+  [class*="card"] {
+    padding-inline: clamp(12px, 4vw, 24px);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --am-float-y: 4px;
+  }
+
+  [class*="slide"] svg,
+  [data-slide] svg {
+    max-height: 220px;
+    width: auto;
+  }
+}
+
+@keyframes amFloatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, calc(var(--am-float-y) * -0.5), 0);
+  }
+  50% {
+    transform: translate3d(0, calc(var(--am-float-y) * 0.5), 0);
+  }
+}
+
+@keyframes amSlideDynamic {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="slide"] svg,
+  [id*="slide"] svg,
+  [data-slide] svg,
+  [class*="visual"] svg,
+  [class*="artwork"] svg,
+  [class*="slide"].active,
+  [class*="slide"].is-active,
+  [class*="slide"][aria-hidden="false"],
+  [class*="slide"][data-active="true"],
+  [data-slide][aria-hidden="false"],
+  [data-slide].active {
+    animation: none !important;
+    transform: none !important;
+  }
+}
