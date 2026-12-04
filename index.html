@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  
+"<meta name="google-site-verification" content="YKmafvDkI-AhQAC2qGXGcAEbYzQ3Fye5_nflBcUPeso" />"
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTHENTIC MART — Trust · Buy · Enjoy</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --navy: #0b2239;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --teal: #0f766e;
+      --badge-red: #dc2626;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .topbar-strip {
+      background: #091a2c;
+      color: #e2e8f0;
+      font-size: 12px;
+      padding: 7px 14px;
+      text-align: center;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 16px 48px;
+    }
+
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      color: #d97706;
+      font-weight: 700;
+    }
+
+    .search-box {
+      display: flex;
+      flex: 1 1 320px;
+      max-width: 520px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    .search-box button {
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      padding: 0 16px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .pill-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .pill-btn.bag-btn {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    select.filter-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .notice-banner {
+      margin-top: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #1e3a8a;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meta-bar {
+      margin: 14px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .badge-off {
+      background: var(--badge-red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-season {
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .save-icon {
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .thumb {
+      height: 120px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      display: grid;
+      place-items: center;
+    }
+
+    .cat-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--teal);
+    }
+
+    .prod-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-now {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .price-mrp {
+      font-size: 12px;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    .fee-note {
+      font-size: 11px;
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .variant-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .variant-grid label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .variant-grid input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-add {
+      border: 1px solid #0f172a;
+      background: #fff;
+      color: #0f172a;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-buy {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .btn-buy:hover {
+      background: var(--accent-dark);
+    }
+
+    .section-box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .section-box h2, .section-box h3 {
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .quick-col {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+
+    .quick-col strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-links button {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .policy-item {
+      margin-top: 12px;
+    }
+
+    .policy-item p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      height: 100%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .bag-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-strip">
+    🛡️ Zero Platform Fee · Direct Official Category/Search Links · User Pays Official Store &amp; Handles Return/Refund/Exchange Directly · 100% Original Code &amp; SVG
+  </div>
+
+  <div class="wrap">
+    <header class="header-card">
+      <div class="header-top">
+        <a href="#top" id="top" class="brand" onclick="resetFilters(); return false;">
+          <div class="brand-mark">A</div>
+          <div>
+            <div class="brand-title">AUTHENTIC MART</div>
+            <div class="brand-sub">TRUST · BUY · ENJOY</div>
+          </div>
+        </a>
+
+        <form class="search-box" onsubmit="handleSearchSubmit(event)">
+          <input id="searchInput" type="search" placeholder="Search Men, Women, Girl, Child, Winter, Summer..." oninput="renderProducts()" />
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
+
+        <div class="action-row">
+          <button type="button" class="pill-btn" onclick="openAuthNotice()">🔐 Sign In / Sign Up</button>
+          <button type="button" class="pill-btn" onclick="openAddItemNotice()">＋ Add Affiliate Item</button>
+          <button type="button" class="pill-btn" id="savedToggleBtn" onclick="toggleSavedFilter()">🤍 Saved (<span id="savedCount">0</span>)</button>
+          <button type="button" class="pill-btn bag-btn" onclick="openBag()">🛍️ Bag (<span id="bagCount">0</span>) · ₹<span id="bagTotal">0</span></button>
+        </div>
+      </div>
+
+      <nav class="action-row" aria-label="Primary Categories">
+        <button type="button" class="pill-btn active" data-gender="ALL" onclick="setGenderFilter('ALL', this)">🏠 All Store</button>
+        <button type="button" class="pill-btn" data-gender="MEN" onclick="setGenderFilter('MEN', this)">👔 Men Page</button>
+        <button type="button" class="pill-btn" data-gender="WOMEN" onclick="setGenderFilter('WOMEN', this)">👗 Women Page</button>
+        <button type="button" class="pill-btn" data-gender="GIRL" onclick="setGenderFilter('GIRL', this)">🎀 Girl Page</button>
+        <button type="button" class="pill-btn" data-gender="CHILD" onclick="setGenderFilter('CHILD', this)">🧸 Child Page</button>
+        <button type="button" class="pill-btn" data-season="WINTER" onclick="toggleSeasonQuick('WINTER', this)">❄️ Winter Page</button>
+        <button type="button" class="pill-btn" data-season="SUMMER" onclick="toggleSeasonQuick('SUMMER', this)">☀️ Summer Page</button>
+        <button type="button" class="pill-btn" data-wear="TOP WEAR" onclick="toggleWearQuick('TOP WEAR', this)">👕 Top Wear</button>
+        <button type="button" class="pill-btn" data-wear="BOTTOM WEAR" onclick="toggleWearQuick('BOTTOM WEAR', this)">👖 Bottom Wear</button>
+        <button type="button" class="pill-btn" data-wear="FOOTWEAR" onclick="toggleWearQuick('FOOTWEAR', this)">👟 Footwear</button>
+      </nav>
+    </header>
+
+    <div class="notice-banner">
+      <span>
+        <strong>Zero Platform Fee · Same Official Rate:</strong> Click <em>Buy Now</em> to browse official multi-brand category/search options. You pay the official store directly and handle returns/refunds/exchanges yourself.
+      </span>
+      <a href="#google-trust-info">Read Terms &amp; Rights ↓</a>
+    </div>
+
+    <div class="filter-bar">
+      <select id="seasonSelect" class="filter-select" onchange="renderProducts()">
+        <option value="ALL">All Seasons</option>
+        <option value="SUMMER">☀️ Summer</option>
+        <option value="WINTER">❄️ Winter</option>
+      </select>
+
+      <select id="wearSelect" class="filter-select" onchange="renderProducts()">
+        <option value="ALL">All Wear Types</option>
+        <option value="TOP WEAR">Top Wear</option>
+        <option value="BOTTOM WEAR">Bottom Wear</option>
+        <option value="FOOTWEAR">Footwear</option>
+      </select>
+
+      <select id="sortSelect" class="filter-select" onchange="renderProducts()">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="meta-bar">
+      <span id="showingCount">Showing 8 of 8 Verified Products</span>
+      <button type="button" class="pill-btn" onclick="resetFilters()">Reset Filters</button>
+    </div>
+
+    <main id="productGrid" class="grid"></main>
+
+    <section class="section-box" aria-label="Quick Jump Categories">
+      <h2>🧭 Quick Jump to Dedicated Category Pages</h2>
+      <div class="quick-grid">
+        <div class="quick-col">
+          <strong>👔 Men's Section</strong>
+          <div class="quick-links">
+            <button type="button" onclick="applyQuickCombo('MEN', 'ALL', 'ALL')">All Men</button>
+            <button type="button" onclick="applyQuickCombo('MEN', 'SUMMER', 'ALL')">Men Summer</button>
+            <button type="button" onclick="applyQuickCombo('MEN', 'WINTER', 'ALL')">Men Winter</button>
+            <button type="button" onclick="applyQuickCombo('MEN', 'ALL', 'TOP WEAR')">Men Top Wear</button>
+            <button type="button" onclick="applyQuickCombo('MEN', 'ALL', 'BOTTOM WEAR')">Men Bottom Wear</button>
+            <button type="button" onclick="applyQuickCombo('MEN', 'ALL', 'FOOTWEAR')">Men Footwear</button>
+          </div>
+        </div>
+
+        <div class="quick-col">
+          <strong>👗 Women's Section</strong>
+          <div class="quick-links">
+            <button type="button" onclick="applyQuickCombo('WOMEN', 'ALL', 'ALL')">All Women</button>
+            <button type="button" onclick="applyQuickCombo('WOMEN', 'SUMMER', 'ALL')">Women Summer</button>
+            <button type="button" onclick="applyQuickCombo('WOMEN', 'WINTER', 'ALL')">Women Winter</button>
+            <button type="button" onclick="applyQuickCombo('WOMEN', 'ALL', 'TOP WEAR')">Women Top Wear</button>
+            <button type="button" onclick="applyQuickCombo('WOMEN', 'ALL', 'BOTTOM WEAR')">Women Bottom Wear</button>
+            <button type="button" onclick="applyQuickCombo('WOMEN', 'ALL', 'FOOTWEAR')">Women Footwear</button>
+          </div>
+        </div>
+
+        <div class="quick-col">
+          <strong>🎀 Girl's Section</strong>
+          <div class="quick-links">
+            <button type="button" onclick="applyQuickCombo('GIRL', 'ALL', 'ALL')">All Girl</button>
+            <button type="button" onclick="applyQuickCombo('GIRL', 'SUMMER', 'ALL')">Girl Summer</button>
+            <button type="button" onclick="applyQuickCombo('GIRL', 'WINTER', 'ALL')">Girl Winter</button>
+            <button type="button" onclick="applyQuickCombo('GIRL', 'ALL', 'TOP WEAR')">Girl Top Wear</button>
+            <button type="button" onclick="applyQuickCombo('GIRL', 'ALL', 'BOTTOM WEAR')">Girl Bottom Wear</button>
+            <button type="button" onclick="applyQuickCombo('GIRL', 'ALL', 'FOOTWEAR')">Girl Footwear</button>
+          </div>
+        </div>
+
+        <div class="quick-col">
+          <strong>🧸 Child's Section</strong>
+          <div class="quick-links">
+            <button type="button" onclick="applyQuickCombo('CHILD', 'ALL', 'ALL')">All Child</button>
+            <button type="button" onclick="applyQuickCombo('CHILD', 'SUMMER', 'ALL')">Child Summer</button>
+            <button type="button" onclick="applyQuickCombo('CHILD', 'WINTER', 'ALL')">Child Winter</button>
+            <button type="button" onclick="applyQuickCombo('CHILD', 'ALL', 'TOP WEAR')">Child Top Wear</button>
+            <button type="button" onclick="applyQuickCombo('CHILD', 'ALL', 'BOTTOM WEAR')">Child Bottom Wear</button>
+            <button type="button" onclick="applyQuickCombo('CHILD', 'ALL', 'FOOTWEAR')">Child Footwear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="google-trust-info" class="section-box" aria-label="Buying Guide and Policies">
+      <h2>⚖️ Buying Guide &amp; Official Policies</h2>
+
+      <div class="policy-item">
+        <h3>1. Quick Apparel Buying Tips &amp; Zero Platform Fee</h3>
+        <p>
+          Always check fabric blend, season suitability (Summer or Winter), and official size charts before clicking Buy Now.
+          We charge zero platform fee from buyers; listed prices are reference estimates matching typical official store rates.
+        </p>
+      </div>
+
+      <div class="policy-item">
+        <h3>2. Affiliate Disclosure &amp; Direct Official Store Checkout</h3>
+        <p>
+          Buy Now links point to general category/search pages on official stores rather than locking onto a single brand, and we may earn a small affiliate commission at no extra cost to you.
+          Users pay the official merchant directly via their bank/payment method and handle any return, refund, or exchange directly with the official store. We are not liable for order disputes.
+        </p>
+      </div>
+
+      <div class="policy-item">
+        <h3>3. Privacy Policy &amp; Account Data</h3>
+        <p>
+          We do not collect or store bank, UPI, or card details on this website. Saved items, bag selections, or optional sign-in preferences are used only to support your browsing experience and session state.
+        </p>
+      </div>
+
+      <div class="policy-item">
+        <h3>4. Terms, Legal Manual Entry &amp; Contact</h3>
+        <p>
+          Adding general category/search affiliate links with manually typed size, colour, and offer details avoids unauthorized scraping or image copying. All custom code and SVG art belong to the website owner.
+          For general website feedback or policy queries, reach out via our official Telegram support channel.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>© 2026 AUTHENTIC MART — All Rights Reserved.</strong></p>
+      <p>100% Original Copyright-Free Code &amp; Custom Vector Graphics · Zero Platform Fee · Direct Official Category/Search Links</p>
+    </footer>
+  </div>
+
+  <div id="bagBackdrop" class="drawer-backdrop" onclick="closeBag(event)">
+    <aside class="drawer" onclick="event.stopPropagation()">
+      <div class="drawer-head">
+        <h3>🛍️ Your Shopping Bag</h3>
+        <button type="button" class="pill-btn" onclick="closeBag()">✕</button>
+      </div>
+      <div id="bagItemsList"></div>
+      <p style="font-size: 12px; color: #475569;">
+        Zero platform fee. Click <em>Buy Now</em> to pay the official store directly and handle returns/refunds/exchanges yourself.
+      </p>
+    </aside>
+  </div>
+
+  <script>
+    // Replace YOUR_AFFILIATE_TAG if using an affiliate tracking parameter, while keeping generic non-brand category/search URLs
+    const PRODUCTS = [
+      {
+        id: 1,
+        gender: "MEN",
+        wear: "TOP WEAR",
+        season: "SUMMER",
+        off: "41% OFF",
+        title: "Pure Linen Blend Shirt",
+        price: 1299,
+        mrp: 2199,
+        size: "M",
+        colour: "Blue",
+        icon: "shirt",
+        buyUrl: "https://www.amazon.in/s?k=mens+linen+blend+shirt"
+      },
+      {
+        id: 2,
+        gender: "MEN",
+        wear: "TOP WEAR",
+        season: "WINTER",
+        off: "46% OFF",
+        title: "Structured Slim-Hem Jacket",
+        price: 1899,
+        mrp: 3499,
+        size: "L",
+        colour: "Charcoal",
+        icon: "shirt",
+        buyUrl: "https://www.amazon.in/s?k=mens+slim+fit+jacket"
+      },
+      {
+        id: 3,
+        gender: "MEN",
+        wear: "BOTTOM WEAR",
+        season: "SUMMER",
+        off: "43% OFF",
+        title: "Tapered Stretch Chinos",
+        price: 1149,
+        mrp: 1999,
+        size: "30",
+        colour: "Tan",
+        icon: "pants",
+        buyUrl: "https://www.amazon.in/s?k=mens+tapered+stretch+chinos"
+      },
+      {
+        id: 4,
+        gender: "MEN",
+        wear: "FOOTWEAR",
+        season: "WINTER",
+        off: "46% OFF",
+        title: "Court Cushion Low Sneakers",
+        price: 1499,
+        mrp: 2799,
+        size: "8",
+        colour: "Sky",
+        icon: "shoe",
+        buyUrl: "https://www.amazon.in/s?k=mens+low+top+sneakers"
+      },
+      {
+        id: 5,
+        gender: "WOMEN",
+        wear: "TOP WEAR",
+        season: "SUMMER",
+        off: "50% OFF",
+        title: "Straight Cotton Festive Kurta",
+        price: 899,
+        mrp: 1799,
+        size: "M",
+        colour: "Rose",
+        icon: "shirt",
+        buyUrl: "https://www.amazon.in/s?k=womens+cotton+straight+kurta"
+      },
+      {
+        id: 6,
+        gender: "WOMEN",
+        wear: "TOP WEAR",
+        season: "WINTER",
+        off: "45% OFF",
+        title: "Merino Knit Winter Cardigan",
+        price: 1599,
+        mrp: 2899,
+        size: "S",
+        colour: "Violet",
+        icon: "shirt",
+        buyUrl: "https://www.amazon.in/s?k=womens+knit+winter+cardigan"
+      },
+      {
+        id: 7,
+        gender: "WOMEN",
+        wear: "BOTTOM WEAR",
+        season: "SUMMER",
+        off: "45% OFF",
+        title: "High-Rise Relaxed Trousers",
+        price: 1099,
+        mrp: 1999,
+        size: "28",
+        colour: "Teal",
+        icon: "pants",
+        buyUrl: "https://www.amazon.in/s?k=womens+high+rise+trousers"
+      },
+      {
+        id: 8,
+        gender: "WOMEN",
+        wear: "FOOTWEAR",
+        season: "WINTER",
+        off: "47% OFF",
+        title: "Soft-Step Block Heel Mules",
+        price: 999,
+        mrp: 1899,
+        size: "6",
+        colour: "Magenta",
+        icon: "shoe",
+        buyUrl: "https://www.amazon.in/s?k=womens+block+heel+mules"
+      }
+    ];
+
+    let activeGender = "ALL";
+    let onlySaved = false;
+    let savedIds = new Set();
+    let bagItems = [];
+
+    function renderSvg(type) {
+      if (type === "shoe") {
+        return `<svg width="64" height="44" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+          <path d="M8 29h48v5H8v-5zm4-11l11-8 9 7 12 4 12 4v5H12V18z" fill="#0284c7" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (type === "pants") {
+        return `<svg width="56" height="52" viewBox="0 0 56 52" fill="none" aria-hidden="true">
+          <path d="M14 6h28l4 40H32l-4-24-4 24H10L14 6z" fill="#334155" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      return `<svg width="56" height="52" viewBox="0 0 56 52" fill="none" aria-hidden="true">
+        <path d="M16 8l12 4 12-4 10 10-7 8-5-4v24H18V22l-5 4-7-8L16 8z" fill="#e11d48" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+      </svg>`;
+    }
+
+    function getFilteredProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const season = document.getElementById("seasonSelect").value;
+      const wear = document.getElementById("wearSelect").value;
+      const sort = document.getElementById("sortSelect").value;
+
+      let list = PRODUCTS.filter((p) => {
+        if (activeGender !== "ALL" && p.gender !== activeGender) return false;
+        if (season !== "ALL" && p.season !== season) return false;
+        if (wear !== "ALL" && p.wear !== wear) return false;
+        if (onlySaved && !savedIds.has(p.id)) return false;
+        if (q) {
+          const hay = `${p.gender} ${p.wear} ${p.season} ${p.title} ${p.colour}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const items = getFilteredProducts();
+      document.getElementById("showingCount").textContent =
+        `Showing ${items.length} of ${PRODUCTS.length} Verified Products`;
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="section-box" style="grid-column:1/-1;text-align:center;">
+          <p>No matching products in this view right now. Click <strong>Reset Filters</strong> to see all verified items.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((p) => {
+        const isSaved = savedIds.has(p.id);
+        const seasonLabel = p.season === "WINTER" ? "❄️ Winter" : "☀️ Summer";
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="badge-off">${p.off}</span>
+              <span class="badge-season">${seasonLabel}</span>
+              <button type="button" class="save-icon" onclick="toggleSave(${p.id})" aria-label="Save item">${isSaved ? "❤️" : "🤍"}</button>
+            </div>
+            <div class="thumb">${renderSvg(p.icon)}</div>
+            <div class="cat-label">${p.gender} · ${p.wear}</div>
+            <div class="prod-title">${p.title}</div>
+            <div class="price-row">
+              <span class="price-now">₹${p.price}</span>
+              <span class="price-mrp">₹${p.mrp}</span>
+            </div>
+            <div class="fee-note">✓ Zero platform fee · Same official rate</div>
+            <div class="variant-grid">
+              <div>
+                <label for="size-${p.id}">Size</label>
+                <input id="size-${p.id}" type="text" value="${p.size}" />
+              </div>
+              <div>
+                <label for="colour-${p.id}">Colour</label>
+                <input id="colour-${p.id}" type="text" value="${p.colour}" />
+              </div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-add" onclick="addToBag(${p.id})">+ Add Bag</button>
+              <a class="btn-buy" href="${p.buyUrl}" target="_blank" rel="noopener noreferrer sponsored">Buy Now</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setGenderFilter(gender, btnEl) {
+      activeGender = gender;
+      document.querySelectorAll("nav [data-gender]").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderProducts();
+    }
+
+    function toggleSeasonQuick(season, btnEl) {
+      const sel = document.getElementById("seasonSelect");
+      const next = sel.value === season ? "ALL" : season;
+      sel.value = next;
+      document.querySelectorAll("nav [data-season]").forEach((b) => b.classList.remove("active"));
+      if (next !== "ALL" && btnEl) btnEl.classList.add("active");
+      renderProducts();
+    }
+
+    function toggleWearQuick(wear, btnEl) {
+      const sel = document.getElementById("wearSelect");
+      const next = sel.value === wear ? "ALL" : wear;
+      sel.value = next;
+      document.querySelectorAll("nav [data-wear]").forEach((b) => b.classList.remove("active"));
+      if (next !== "ALL" && btnEl) btnEl.classList.add("active");
+      renderProducts();
+    }
+
+    function applyQuickCombo(gender, season, wear) {
+      activeGender = gender;
+      document.getElementById("seasonSelect").value = season;
+      document.getElementById("wearSelect").value = wear;
+      document.querySelectorAll("nav .pill-btn").forEach((b) => b.classList.remove("active"));
+      const targetNav = document.querySelector(`nav [data-gender="${gender}"]`);
+      if (targetNav) targetNav.classList.add("active");
+      renderProducts();
+      document.getElementById("productGrid").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetFilters() {
+      activeGender = "ALL";
+      onlySaved = false;
+      document.getElementById("savedToggleBtn").classList.remove("active");
+      document.getElementById("searchInput").value = "";
+      document.getElementById("seasonSelect").value = "ALL";
+      document.getElementById("wearSelect").value = "ALL";
+      document.getElementById("sortSelect").value = "featured";
+      document.querySelectorAll("nav .pill-btn").forEach((b) => b.classList.remove("active"));
+      const allBtn = document.querySelector('nav [data-gender="ALL"]');
+      if (allBtn) allBtn.classList.add("active");
+      renderProducts();
+    }
+
+    function toggleSave(id) {
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      document.getElementById("savedCount").textContent = savedIds.size;
+      renderProducts();
+    }
+
+    function toggleSavedFilter() {
+      onlySaved = !onlySaved;
+      document.getElementById("savedToggleBtn").classList.toggle("active", onlySaved);
+      renderProducts();
+    }
+
+    function addToBag(id) {
+      const prod = PRODUCTS.find((p) => p.id === id);
+      if (!prod) return;
+      const sizeVal = document.getElementById(`size-${id}`)?.value.trim() || prod.size;
+      const colourVal = document.getElementById(`colour-${id}`)?.value.trim() || prod.colour;
+      bagItems.push({ ...prod, size: sizeVal, colour: colourVal });
+      updateBagSummary();
+    }
+
+    function removeFromBag(index) {
+      bagItems.splice(index, 1);
+      updateBagSummary();
+    }
+
+    function updateBagSummary() {
+      document.getElementById("bagCount").textContent = bagItems.length;
+      const total = bagItems.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById("bagTotal").textContent = total;
+      const listEl = document.getElementById("bagItemsList");
+
+      if (!bagItems.length) {
+        listEl.innerHTML = `<p style="font-size:13px;color:#64748b;">Your shopping bag is empty.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = bagItems.map((item, idx) => `
+        <div class="bag-item">
+          <div>
+            <strong>${item.title}</strong><br />
+            <span>Size: ${item.size} · Colour: ${item.colour} · ₹${item.price}</span><br />
+            <a href="${item.buyUrl}" target="_blank" rel="noopener noreferrer sponsored">Open Official Category/Search →</a>
+          </div>
+          <button type="button" class="pill-btn" onclick="removeFromBag(${idx})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function openBag() {
+      updateBagSummary();
+      document.getElementById("bagBackdrop").classList.add("open");
+    }
+
+    function closeBag(e) {
+      if (!e || e.target.id === "bagBackdrop") {
+        document.getElementById("bagBackdrop").classList.remove("open");
+      }
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      renderProducts();
+    }
+
+    function openAuthNotice() {
+      alert("Sign In / Sign Up preferences stay in your session; connect Supabase Auth keys in script for multi-browser login.");
+    }
+
+    function openAddItemNotice() {
+      alert("Add Affiliate Item is for owner/admin product entries with non-brand category/search URLs.");
+    }
+
+    renderProducts();
+    updateBagSummary();
+  </script>
+</body>
+</html>
